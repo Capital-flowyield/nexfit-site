@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<style> 
+
+body{
+    background: linear-gradient(
+135deg,
+#0B0F19 0%,
+#111827 45%,
+#132A2A 80%,
+#0F3D38 100%);
+    color: white;
+    overflow-x: hidden;
+}
+
+.home{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("./IMMAGINI/home.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    text-align: center;
+    height: 80vh;
+    padding-top: 80px;
+    padding-left: 20px;
+    padding-right: 20px;
+    animation: homee 0.8s ease forwards;
+}
+@keyframes homee{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass{
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.hero-div{
+    animation: hero-div 1.6s ease forwards;
+}
+@keyframes hero-div{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card{
+    background: rgba(250, 250, 250, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px;
+}
+.card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 1px 20px rgba(255, 255, 255, 0.25);
+}
+.card-div{
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition: all 1.2s ease;
+}
+.card-div.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a{
+    transition: all 0.3s ease;
+}
+
+a:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(34, 197, 94, 0.35);
+}
+
+.button{
+    transition: all 0.3s ease;
+    background-color: #00FFB2;
+    color: #0B0F19;
+    padding: 12px 12px;
+    border-radius: 12px;
+    font-weight: 600; 
+    cursor: pointer;
+    display: inline-block;
+    border: none;
+}
+
+.button:hover{
+    transform: translateY(-2px);
+    background-color: #00D99A;
+    box-shadow: 0 0 20px rgba(0, 255, 178, 0.25);
+}
+
+.section-title{
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-subtitle{
+    text-align: center;
+    color: #cbd5e1;
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+.program-card{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.program-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(0,255,178,0.15);
+}
+
+.program-card img{
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.stats-card{
+    text-align: center;
+    padding: 30px;
+}
+
+.stats-number{
+    font-size: 4rem;
+    font-weight: 700;
+    color: #00FFB2;
+}
+
+.testimonial-card{
+    background: rgba(255,255,255,0.03);
+    border-radius: 24px;
+    padding: 30px;
+    transition: all 0.4s ease;
+}
+
+.testimonial-card:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(0,255,178,0.12);
+}
+
+.price-card{
+    background: rgba(255,255,255,0.03);
+    border-radius: 24px;
+    padding: 40px;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.price-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0,255,178,0.15);
+}
+
+.price-pro{
+    border: 1px solid rgba(0,255,178,0.5);
+    transform: scale(1.05);
+}
+
+.fade-left{
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 1s ease;
+}
+
+.fade-right{
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 1s ease;
+}
+
+.fade-up{
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s ease;
+}
+
+.fade-left.show,
+.fade-right.show,
+.fade-up.show{
+    opacity: 1;
+    transform: translate(0);
+}
+
+.footer-link{
+    color: #cbd5e1;
+    transition: 0.3s;
+}
+
+.footer-link:hover{
+    color: #00FFB2;
+}
+
+.card {
+  backdrop-filter: blur(12px);
+}
+
+.program-card:hover {
+  transform: scale(1.03);
+}
+
+</style>
+
+
+<body>
+<!-- NAVBAR -->
+<header class="flex items-center justify-between px-6 md:px-12 py-4 mt-4">
+
+  <div class="flex items-center gap-3">
+    <img src="./IMMAGINI/LOGO.jpg" alt="Logo NEXFIT" class="w-10 h-10 rounded-full">
+    <h1 class="text-2xl font-bold tracking-widest">NEXFIT</h1>
+  </div>
+
+  <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-10 text-sm font-medium tracking-wide">
+    <a href="#home" class="scroll hover:text-[#00FFB2] transition">HOME</a>
+    <a href="#programmi" class="scroll hover:text-[#00FFB2] transition">PROGRAMMI</a>
+    <a href="#trasformazioni" class="scroll hover:text-[#00FFB2] transition">TRASFORMAZIONI</a>
+    <a href="#prezzi" class="scroll hover:text-[#00FFB2] transition">PREZZI</a>
+    <a href="#contatti" class="scroll hover:text-[#00FFB2] transition">CONTATTI</a>
+  </nav>
+
+</header>
+
+<br>
+
+<!-- SEZIONE HOME --> 
+<section id="home" class="home flex items-center justify-center text-center">
+
+  <div class="glass hero-div max-w-3xl">
+
+    <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6">
+      TRASFORMA IL TUO CORPO <br>
+      COSTRUISCI LA TUA VERSIONE MIGLIORE
+    </h1>
+
+    <p class="text-base md:text-xl text-slate-300 font-light mb-10 leading-relaxed">
+      Programmi personalizzati, coaching professionale e una community costruita
+      per portarti oltre i tuoi limiti.
+    </p>
+
+    <a href="#prezzi" class="button scroll text-sm md:text-base">
+      SCOPRI I PROGRAMMI
+    </a>
+
+  </div>
+
+</section>
+
+<br>
+
+<!-- PERCHÉ SCELGERE NEXFIT -->
+<section class="py-20">
+
+  <h2 class="text-4xl md:text-5xl text-center font-bold mb-12">
+    Perché NEXFIT?
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-12 text-black">
+
+    <div class="card-div">
+      <div class="card flex flex-col items-center gap-4 text-center">
+        <h3 class="text-xl font-bold">ALLENAMENTI PERSONALIZZATI</h3>
+        <p class="text-base font-light text-gray-700">
+          Ogni programma viene adattato ai tuoi obiettivi, livello ed esperienza.
+        </p>
+        <img src="./IMMAGINI/1.png" alt="Allenamenti personalizzati" class="w-14 h-14">
+      </div>
+    </div>
+
+    <div class="card-div">
+      <div class="card flex flex-col items-center gap-4 text-center">
+        <h3 class="text-xl font-bold">COACHING PROFESSIONALE</h3>
+        <p class="text-base font-light text-gray-700">
+          Trainer esperti pronti a seguirti passo dopo passo nel tuo percorso.
+        </p>
+        <img src="./IMMAGINI/2.png" alt="Coaching professionale" class="w-10 h-10">
+      </div>
+    </div>
+
+    <div class="card-div">
+      <div class="card flex flex-col items-center gap-4 text-center">
+        <h3 class="text-xl font-bold">RISULTATI REALI</h3>
+        <p class="text-base font-light text-gray-700">
+          Migliaia di trasformazioni ottenute con metodo, disciplina e costanza.
+        </p>
+        <img src="./IMMAGINI/3.png" alt="Risultati reali" class="w-16 h-16">
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<br>
+
+<!-- PROGRAMMI -->
+<section id="programmi" class="py-28 px-8">
+
+<h1 class="section-title">I Nostri Programmi</h1>
+
+<p class="section-subtitle">
+Allenamenti progettati per migliorare forza, performance e trasformazione fisica.
+</p>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="program-card fade-left">
+<img src="./IMMAGINI/program1.jpg">
+
+<div class="p-8">
+<h1 class="text-2xl font-bold mb-4">Strength Training</h1>
+
+<p class="text-gray-300 mb-6">
+Costruisci forza, massa muscolare e disciplina con allenamenti strutturati.
+</p>
+
+<a href="#prezzi" class="button">INIZIA ORA</a>
+</div>
+</div>
+
+<div class="program-card fade-up">
+<img src="./IMMAGINI/program2.jpg">
+
+<div class="p-8">
+<h1 class="text-2xl font-bold mb-4">Fat Loss</h1>
+
+<p class="text-gray-300 mb-6">
+Brucia grasso e migliora la tua forma fisica con percorsi ad alta intensità.
+</p>
+
+<a href="#prezzi" class="button">SCOPRI DI PIÙ</a>
+</div>
+</div>
+
+<div class="program-card fade-right">
+<img src="./IMMAGINI/program3.jpg">
+
+<div class="p-8">
+<h1 class="text-2xl font-bold mb-4">Functional Fitness</h1>
+
+<p class="text-gray-300 mb-6">
+Migliora mobilità, resistenza ed energia nella vita quotidiana.
+</p>
+
+<a href="#prezzi" class="button">INIZIA ORA</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<br>
+
+<!-- STATISTICHE -->
+<section class="py-24">
+
+<div class="grid md:grid-cols-4 gap-10">
+
+<div class="stats-card fade-up">
+<h1 class="stats-number">10K+</h1>
+<p class="text-gray-300 text-lg">Clienti soddisfatti</p>
+</div>
+
+<div class="stats-card fade-up">
+<h1 class="stats-number">250+</h1>
+<p class="text-gray-300 text-lg">Workout disponibili</p>
+</div>
+
+<div class="stats-card fade-up">
+<h1 class="stats-number">98%</h1>
+<p class="text-gray-300 text-lg">Feedback positivo</p>
+</div>
+
+<div class="stats-card fade-up">
+<h1 class="stats-number">24/7</h1>
+<p class="text-gray-300 text-lg">Supporto online</p>
+</div>
+
+</div>
+</section>
+<br>
+
+<!-- TRASFORMAZIONI -->
+<section id="trasformazioni" class="py-28 px-8">
+
+<h1 class="section-title">Trasformazioni Reali</h1>
+
+<p class="section-subtitle">
+Storie vere di persone che hanno cambiato il proprio fisico e la propria mentalità.
+</p>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="testimonial-card fade-left">
+<img src="./IMMAGINI/t1.jpg" class="rounded-xl mb-6">
+
+<h1 class="text-2xl font-bold mb-3">Marco, 27 anni</h1>
+
+<p class="text-gray-300">
+"Ho perso 15 kg in 6 mesi con NEXFIT. Non mi sono mai sentito così bene."
+</p>
+</div>
+
+<div class="testimonial-card fade-up">
+<img src="./IMMAGINI/t2.jpg" class="rounded-xl mb-6">
+
+<h1 class="text-2xl font-bold mb-3">Luca, 31 anni</h1>
+
+<p class="text-gray-300">
+"Il programma di forza mi ha aiutato a guadagnare muscoli e fiducia."
+</p>
+</div>
+
+<div class="testimonial-card fade-right">
+<img src="./IMMAGINI/t3.jpg" class="rounded-xl mb-6">
+
+<h1 class="text-2xl font-bold mb-3">Giulia, 24 anni</h1>
+
+<p class="text-gray-300">
+"Con NEXFIT ho ottenuto risultati che non credevo possibili."
+</p>
+</div>
+
+</div>
+</section>
+
+<br>
+
+<!-- PREZZI -->
+<section id="prezzi" class="py-28 px-8">
+
+<h1 class="section-title">Scegli il tuo piano</h1>
+
+<p class="section-subtitle">
+Inizia oggi il tuo percorso con il piano più adatto ai tuoi obiettivi.
+</p>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="price-card fade-left">
+<h1 class="text-2xl font-bold mb-4">Basic</h1>
+
+<h2 class="text-5xl font-bold mb-6">€19</h2>
+
+<ul class="space-y-4 text-gray-300 mb-8">
+<li>Accesso workout base</li>
+<li>Programmi beginner</li>
+<li>Supporto email</li>
+</ul>
+
+<button class="button w-full">INIZIA ORA</button>
+</div>
+
+<div class="price-card price-pro fade-up">
+<h1 class="text-2xl font-bold mb-4">Pro</h1>
+
+<h2 class="text-5xl font-bold mb-6">€49</h2>
+
+<ul class="space-y-4 text-gray-300 mb-8">
+<li>Tutti i workout</li>
+<li>Diete personalizzate</li>
+<li>Coaching premium</li>
+<li>Supporto prioritario</li>
+</ul>
+
+<button class="button w-full">PIANO CONSIGLIATO</button>
+</div>
+
+<div class="price-card fade-right">
+<h1 class="text-2xl font-bold mb-4">Elite</h1>
+
+<h2 class="text-5xl font-bold mb-6">€99</h2>
+
+<ul class="space-y-4 text-gray-300 mb-8">
+<li>Coaching 1:1</li>
+<li>Call private</li>
+<li>Programma personalizzato</li>
+<li>Monitoraggio completo</li>
+</ul>
+
+<button class="button w-full">DIVENTA ELITE</button>
+</div>
+
+</div>
+</section>
+
+<br>
+
+<!-- CTA FINALE-->
+<section class="py-32 text-center px-8 fade-up">
+
+<h1 class="text-5xl md:text-6xl font-bold mb-8 leading-tight">
+SEI PRONTO A <br>
+<mark class="bg-[#00FFB2]/15 text-white px-3 py-1 rounded-sm">
+CAMBIARE DAVVERO?
+</mark>
+</h1>
+
+<p class="text-xl text-gray-300 mb-12">
+Unisciti oggi alla nuova generazione del fitness.
+</p>
+
+<button class="button text-lg px-8 py-4">
+INIZIA IL TUO PERCORSO
+</button>
+
+</section>
+
+<br>
+
+<!-- FOOTER -->
+<footer id="contatti" class="py-14 border-t border-white/10 mt-20">
+
+<div class="flex flex-col md:flex-row justify-between items-center px-10 gap-8">
+
+<div>
+<h1 class="text-3xl font-bold mb-3">NEXFIT</h1>
+<p class="text-gray-400">
+Trasforma il tuo corpo. Costruisci la tua versione migliore.
+</p>
+</div>
+
+<div class="flex gap-8">
+<a href="#" class="footer-link">Instagram</a>
+<a href="#" class="footer-link">TikTok</a>
+<a href="#" class="footer-link">YouTube</a>
+</div>
+
+</div>
+
+<p class="text-center text-gray-500 mt-10">
+© 2026 NEXFIT. Tutti i diritti riservati.
+</p>
+
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
